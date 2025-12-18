@@ -1,23 +1,37 @@
 import main
+from services import db
+
+def add():
+    code = input('code: ')
+    name = input('name: ')
+    stock = int(input('stock: '))
+    price = float(input('price: '))
+    
+    db.insert_item(code, name, stock, price)
+    
+def check():
+    items = db.fetch_items()
+    for item in items:
+        code = item[1]
+        Name = item[2]
+        stock = item[3]
+        price = item[4]
+        print(f'code: {code}\nname: {Name}\nstock: {stock}\nprice: Rp.{price}\n')
 
 def start():
     while True:
-        print('welcome to mini waroong!')
-        price = (int(input('enter the price of the item you want to buy: ')))
-        payment = (int(input('enter the amount of money you give: ')))
-        if payment < price:
-            print('sorry, your payment is insufficient. please try again.\n')
-        else:
-            change = payment - price
-            print(f'thank you for your purchase! your change is: {change}\n')
-            
-        try_again = input('do you want to make another purchase? [y/n] ')
-        if try_again == 'y':
-            print('restarting mini waroong...\n')
-        elif try_again == 'n':
-            print('thank you for visiting mini waroong! see you next time!\n')
+        menu = int(input('menu:\n1.add item\n2.check item\n3.back\n\nyour choice: '))
+        
+        if menu == 1:
+            add()
+        elif menu == 2:
+            check()
+        elif menu == 3:
             main.menu()
             break
-    
+        else:
+            main.menu()
+            break
+                
 if __name__ == '__main__':
     start()

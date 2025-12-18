@@ -3,7 +3,7 @@ from games import cuypy
 from tools import waroong
 
 def menu():
-    user_option = int(input(f'please choose the program menu you want to run:\n1. Cuypy the Cave\n2. Mini Waroong\n3. Exit\n\n you choice: '))
+    user_option = int(input(f'please choose the program menu you want to run:\n1. Cuypy the Cave\n2. Mini Waroong\n3. Exit\n\n your choice: '))
     
     if user_option == 1:
         cuypy.start()
